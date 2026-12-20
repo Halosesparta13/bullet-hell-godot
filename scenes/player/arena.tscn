@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://scenes/player/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scenes/arena/Arena.gd" type="Script" id=2]
+
+[node name="arena" type="Node2D"]
+script = ExtResource( 2 )
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( 71, 36 )
+
+[node name="PlayArea" type="ReferenceRect" parent="."]
+margin_right = 639.0
+margin_bottom = 360.0
