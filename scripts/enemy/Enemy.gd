@@ -13,6 +13,14 @@ export var max_damage_per_frame: float = 0.0
 export var auto_delete_frames: int = 0
 export var hurts_player_on_touch: bool = true
 
+#Balas
+export var enemy_bullet_scene: PackedScene
+export var fire_interval: float = 1.2
+export var bullet_per_ring: int = 12
+export var bullet_speed: float = 150.0
+
+var shoot_timer: float = 0.5
+
 var current_hp: float = 200.0
 var damage_this_frame: float = 0.0
 var alive_frames: int = 0
@@ -24,7 +32,6 @@ func _ready() -> void:
 	current_hp = max_hp
 	if sprite.material:
 		sprite.material = sprite.material.duplicate() 
-	connect("area_entered", self, "_on_area_entered")
 	connect("area_entered", self, "_on_area_entered")
 
 func _physics_process(delta: float) -> void:
@@ -39,6 +46,24 @@ func _physics_process(delta: float) -> void:
 		alive_frames +=1
 		if alive_frames >= auto_delete_frames:
 			queue_free()
+	
+	if enemy_bullet_scene:
+		shoot_timer -= delta
+		if shoot_timer <= 0.0:
+			_shoot_ring()
+			shoot_timer = fire_interval
+
+func _shoot_ring() -> void:
+	var arena: Rect2 = Rect2(0,0, 640, 480)
+	var player = get_tree().current_scene.find_node("Player", true, false)
+	if player and "arena_rect" in player:
+		arena = player.arena_rect
+	
+	for i in range(bullet_per_ring):
+		var angle: float = (360.0 / bullet_per_ring) * i
+		var bullet: EnemyBullet = enemy_bullet_scene.instance()
+		get_tree().current_scene.add_child(bullet)
+		bullet.setup(global_position, angle, bullet_speed, arena)
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player_bullets"):

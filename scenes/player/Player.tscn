@@ -13,7 +13,9 @@ radius = 2.0
 [sub_resource type="CircleShape2D" id=2]
 
 [node name="Player" type="Node2D"]
+z_index = 5
 script = ExtResource( 1 )
+frame_rebirth_max = 0
 
 [node name="Visuals" type="Node2D" parent="."]
 
@@ -29,11 +31,14 @@ texture = ExtResource( 2 )
 [node name="Collisions" type="Node2D" parent="."]
 
 [node name="Hitbox" type="Area2D" parent="Collisions"]
+collision_mask = 2
 
 [node name="HitboxShape" type="CollisionShape2D" parent="Collisions/Hitbox"]
 shape = SubResource( 1 )
 
 [node name="Grazebox" type="Area2D" parent="Collisions"]
+collision_layer = 0
+collision_mask = 2
 
 [node name="GrazeShape" type="CollisionShape2D" parent="Collisions/Grazebox"]
 shape = SubResource( 2 )
