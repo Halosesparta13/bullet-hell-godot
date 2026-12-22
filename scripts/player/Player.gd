@@ -10,9 +10,21 @@ enum State {
 
 var normal_speed = 240.00 #speedFast_ = 4.0 * 60
 var focus_speed = 96.00 #speedSlow_ = 1.6 * 60 
-var arena_rect: Rect2 = Rect2(0,0, 640, 480) 
+
+export var frame_rebirth_max: int = 15 # segundos para hacer deathbomb
+export var frame_rebirth_loss: int = 0 #frames restados al hacer deathbomb
+export var frame_state_down: int = 120 #oculto antes de reaparecer
+export var respawn_invincibility: int = 180 #inmunidad al revivir al usar una bomba
+
+export var delete_shot_on_hit: bool = true
+export var graze_while_invincible: bool = true
+
 
 var current_state = State.NORMAL
+var state_timer: int = 0
+var invicibility_timer: int = 0
+var arena_rect: Rect2 = Rect2(0,0, 640, 480) 
+var rebirth_pos: Vector2 = Vector2.ZERO
 
 onready var hitbox_dot: Sprite = $Visuals/HitboxDot
 onready var sprite: Sprite = $Visuals/Sprite

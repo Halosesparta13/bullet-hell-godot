@@ -12,10 +12,13 @@ var direction: Vector2 = Vector2.UP
 var arena_rect: Rect2 = Rect2(0, 0, 640, 480)
 var delete_margin: float = 64.0
 
-func setup(pos: Vector2, angle_deg: float, spd: float, rect: Rect2) -> void:
+var extra_velocity: Vector2 = Vector2.ZERO
+
+func setup(pos: Vector2, angle_deg: float, spd: float, rect: Rect2, inherit_vel:Vector2 = Vector2.ZERO) -> void:
 	global_position = pos
 	speed = spd
 	arena_rect = rect
+	extra_velocity = inherit_vel
 	direction = Vector2.RIGHT.rotated(deg2rad(angle_deg))
 	if not fixed_angle:
 		rotation = direction.angle() + PI / 2.0
@@ -25,7 +28,7 @@ func _physics_process(delta: float) -> void:
 		delay_frames -= 1
 		return
 	
-	position += direction * speed * delta
+	position +=  ((direction * speed) + extra_velocity) * delta
 	if angular_velocity != 0.0:
 		rotation += angular_velocity * delta
 	
